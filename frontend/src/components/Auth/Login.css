@@ -1,0 +1,306 @@
+/* Premium Architectural Login Design */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+.premium-login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow: hidden;
+}
+
+.overlay-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(0, 33, 71, 0.8) 0%, rgba(0, 20, 40, 0.4) 100%);
+    z-index: 1;
+}
+
+.glass-login-container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    z-index: 10;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+    animation: entranceFade 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes entranceFade {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Brand Side */
+.brand-section {
+    flex: 0.8;
+    background: rgba(0, 33, 71, 0.3);
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.floating-logo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: white;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 0 10px rgba(255, 255, 255, 0.1);
+    margin-bottom: 2.5rem;
+    animation: floatLogo 6s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.main-college-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.academic-badge {
+    color: #D4AF37;
+    /* Academic Gold */
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    padding: 8px 20px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50px;
+}
+
+/* Auth Section */
+.auth-section {
+    flex: 1;
+    padding: 5rem 4rem;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-header {
+    margin-bottom: 3rem;
+}
+
+.auth-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #002147;
+    margin-bottom: 0.5rem;
+}
+
+.auth-header p {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.premium-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+}
+
+.input-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.input-field-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1a202c;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.input-field-group input {
+    padding: 1.1rem 1.4rem;
+    border: 2px solid #edf2f7;
+    border-radius: 16px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    background: #f8fafc;
+}
+
+.input-field-group input:focus {
+    outline: none;
+    border-color: #002147;
+    background: white;
+    box-shadow: 0 10px 20px rgba(0, 33, 71, 0.05);
+}
+
+.form-utils {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    color: #4a5568;
+    cursor: pointer;
+}
+
+.forgot-trigger {
+    color: #002147;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.glass-btn-primary {
+    background: #002147;
+    color: white;
+    padding: 1.25rem;
+    border: none;
+    border-radius: 18px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0, 33, 71, 0.3);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.glass-btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px rgba(0, 33, 71, 0.4);
+    background: #003366;
+}
+
+.auth-footer {
+    margin-top: auto;
+    padding-top: 3rem;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.dot {
+    width: 4px;
+    height: 4px;
+    background: #cbd5e1;
+    border-radius: 50%;
+}
+
+.copyright-notice {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+}
+
+/* Status Alerts */
+.status-alert {
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    animation: slideInDown 0.4s ease;
+}
+
+@keyframes slideInDown {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.status-alert.error {
+    background: #fff5f5;
+    color: #c53030;
+    border-left: 4px solid #f56565;
+}
+
+.status-alert.success {
+    background: #f0fff4;
+    color: #276749;
+    border-left: 4px solid #48bb78;
+}
+
+/* Responsive Styling */
+@media (max-width: 900px) {
+    .glass-login-container {
+        flex-direction: column;
+        margin: 20px;
+        border-radius: 30px;
+    }
+
+    .brand-section {
+        padding: 3rem 2rem;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .main-college-title {
+        font-size: 2.2rem;
+    }
+
+    .floating-logo {
+        width: 100px;
+        height: 100px;
+        padding: 15px;
+        margin-bottom: 1.5rem;
+    }
+
+    .auth-section {
+        padding: 3rem 2rem;
+    }
+}

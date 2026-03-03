@@ -1,0 +1,115 @@
+.dashboard-unified-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background-color: #f8fafc;
+}
+
+.sidebar-container {
+    width: 240px;
+    min-width: 240px;
+    height: 100vh;
+    background-color: #1e293b;
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+.sidebar-header {
+    padding: 24px 20px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 1px solid #334155;
+    text-align: center;
+    color: #38bdf8;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    flex-grow: 1;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    border-left: 4px solid transparent;
+}
+
+.sidebar-item-icon {
+    font-size: 1.25rem;
+}
+
+.sidebar-item:hover {
+    background-color: #334155;
+    color: #ffffff;
+}
+
+.sidebar-item.active {
+    background-color: #0ea5e9;
+    color: #ffffff;
+    border-left: 4px solid #bae6fd;
+}
+
+.main-content-area {
+    margin-left: 240px;
+    flex-grow: 1;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px;
+    background-color: #f1f5f9;
+}
+
+/* Animations and Responsive */
+@media (max-width: 768px) {
+    .dashboard-unified-layout {
+        flex-direction: column;
+    }
+
+    .sidebar-container {
+        width: 100%;
+        height: auto;
+        position: relative;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-content-area {
+        margin-left: 0;
+        padding: 16px;
+        height: auto;
+        overflow-y: auto;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .sidebar-item {
+        padding: 10px 15px;
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 4px solid transparent;
+    }
+
+    .sidebar-item.active {
+        border-left: none;
+        border-bottom: 4px solid #bae6fd;
+    }
+}
