@@ -42,7 +42,15 @@ export const AuthProvider = ({ children }) => {
                 return { success: true, user: response.data.user };
             }
         } catch (err) {
-            const errorMessage = err.response?.data?.error || 'Login failed';
+            let errorMessage = 'Login failed';
+            if (err.response) {
+                errorMessage = err.response.data?.error || 'Invalid credentials';
+            } else if (err.request) {
+                // If there's no response, it's a network error (server down or CORS issue)
+                errorMessage = 'Server unreachable or network error. Please verify the backend is running and CORS is configured correctly.';
+            } else {
+                errorMessage = err.message;
+            }
             setError(errorMessage);
             return { success: false, error: errorMessage };
         }

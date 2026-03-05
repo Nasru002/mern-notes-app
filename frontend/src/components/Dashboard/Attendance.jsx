@@ -19,11 +19,11 @@ const Attendance = ({ attendance }) => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {/* ── Attendance Summary Card ── */}
-            <div className="card attendance-card">
-                <div className="card-header">
-                    <div className="card-icon green">📅</div>
-                    <span className="card-title">Attendance Summary</span>
-                </div>
+            <div className="premium-panel">
+                <h3 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <span style={{ fontSize: '1.25rem' }}>📅</span>
+                    Attendance Summary
+                </h3>
                 <div className="score-ring-wrap">
                     <div>
                         <div className="att-big-pct" style={{ color: attColor(attPct || 0) }}>
@@ -62,11 +62,11 @@ const Attendance = ({ attendance }) => {
             </div>
 
             {/* ── Subject-wise Attendance Table ── */}
-            <div className="card marks-table-container">
-                <div className="card-header">
-                    <div className="card-icon green">🗓️</div>
-                    <span className="card-title">Subject-wise Attendance Overview</span>
-                </div>
+            <div className="premium-panel marks-table-container">
+                <h3 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <span style={{ fontSize: '1.25rem' }}>🗓️</span>
+                    Subject-wise Attendance Overview
+                </h3>
                 {attSubjects && attSubjects.length > 0 ? (
                     <div className="table-responsive">
                         <table className="marks-table granular">

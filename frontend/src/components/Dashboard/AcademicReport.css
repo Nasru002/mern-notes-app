@@ -1,0 +1,240 @@
+/* 
+   Academic Report — Premium Transcript UI
+   Standardized for A4 Printing & Professional Display
+*/
+
+.academic-report-container {
+    padding: 2.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    max-width: 1000px;
+    margin: 0 auto;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1a202c;
+    border: 1px solid #e2e8f0;
+}
+
+/* ── Header Section ────────────────────────────── */
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 3px solid #0f766e;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.institution-brand h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #0d9488;
+    letter-spacing: -1px;
+}
+
+.institution-brand p {
+    font-size: 0.85rem;
+    color: #718096;
+    font-weight: 500;
+}
+
+.report-controls button {
+    transition: all 0.2s ease;
+}
+
+.report-controls button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ── Student Information ────────────────────────── */
+.student-identity-card {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #edf2f7;
+    margin-bottom: 2.5rem;
+}
+
+.info-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.info-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #a0aec0;
+    letter-spacing: 0.05em;
+}
+
+.info-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2d3748;
+}
+
+/* ── Executive Summary Metrics ─────────────────── */
+.report-summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.stat-box {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+}
+
+.stat-box .stat-val {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stat-box .stat-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #718096;
+}
+
+/* ── Visual Analytics Section ──────────────────── */
+.analysis-section {
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.chart-container {
+    padding: 1rem;
+    border: 1px solid #edf2f7;
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* ── Combined Statement Table ──────────────────── */
+.statement-table-wrapper {
+    margin-bottom: 3rem;
+}
+
+.statement-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.statement-table th {
+    background: #f1f5f9;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 700;
+    color: #475569;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.statement-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    font-weight: 500;
+}
+
+.statement-table tr:hover {
+    background: #f8fafc;
+}
+
+.perf-pill {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+/* ── Footer & Signature ────────────────────────── */
+.report-footer {
+    margin-top: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px dashed #cbd5e0;
+    padding-top: 2rem;
+}
+
+.verification-details {
+    font-size: 0.75rem;
+    color: #718096;
+    line-height: 1.6;
+}
+
+.signature-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.official-signature-img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    /* Helps blend signature if background isn't pure white */
+    margin-bottom: -5px;
+}
+
+.authorized-signatory-label {
+    border-top: 1px solid #2d3748;
+    width: 200px;
+    padding-top: 0.5rem;
+    font-weight: 800;
+    font-size: 0.75rem;
+    color: #1a202c;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ── Print Optimization ────────────────────────── */
+@media print {
+    .academic-report-container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .report-controls,
+    .topbar,
+    .dashboard-badge {
+        display: none !important;
+    }
+
+    .student-identity-card {
+        background: #fff !important;
+        border: 1px solid #ccc;
+    }
+
+    .stat-box {
+        border: 1px solid #ccc;
+    }
+}

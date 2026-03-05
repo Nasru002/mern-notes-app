@@ -15,11 +15,11 @@ const InternalMarks = ({ internals, granularMarks }) => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {/* ── 4. Internal Summary ── */}
-            <div className="card internals-card">
-                <div className="card-header">
-                    <div className="card-icon amber">📊</div>
-                    <span className="card-title">Internal Marks Summary</span>
-                </div>
+            <div className="premium-panel internals-card">
+                <h3 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <span style={{ fontSize: '1.25rem' }}>📊</span>
+                    Internal Marks Summary
+                </h3>
                 <div className="score-ring-wrap">
                     <div>
                         <div className="internal-big-score" style={{ color: pctColor(overallPct) }}>
@@ -44,11 +44,11 @@ const InternalMarks = ({ internals, granularMarks }) => {
             </div>
 
             {/* ── 6. Precise Internal Mark Table ── */}
-            <div className="card marks-table-container">
-                <div className="card-header">
-                    <div className="card-icon blue">📝</div>
-                    <span className="card-title">Internal Mark Statement — 12 + 8 + 5 System</span>
-                </div>
+            <div className="premium-panel marks-table-container">
+                <h3 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <span style={{ fontSize: '1.25rem' }}>📝</span>
+                    Internal Mark Statement — 12 + 8 + 5 System
+                </h3>
                 {granularMarks?.subjects && granularMarks.subjects.length > 0 ? (
                     <div className="table-responsive">
                         <table className="marks-table granular">

@@ -178,6 +178,8 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    border-left: 4px solid #0D9488 !important;
+    /* Force teal border */
 }
 
 .recent-notes-list {
@@ -313,8 +315,11 @@
     /* Teal-500 equivalent */
     border-radius: 12px;
     padding: 2.5rem;
-    margin-bottom: 2.5rem;
     color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.1), 0 2px 4px -1px rgba(16, 185, 129, 0.06);
 }
 
@@ -360,6 +365,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    width: fit-content;
 }
 
 /* Upload Note Styles */
@@ -579,7 +585,16 @@
 /* Announcement Card specific overrides */
 .announcement-card {
     border-top: 4px solid #F43F5E;
-    /* Rose color for announcements */
+    /* Remains for fallback */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.announcement-snapshot-section {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
 .btn-announcement {

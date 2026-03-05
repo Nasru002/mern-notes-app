@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api, { marksAPI, authAPI } from '../../services/api';
-import Sidebar from './Sidebar';
+import Topbar from './Topbar';
 import Overview from './Overview';
 import Attendance from './Attendance';
 import InternalMarks from './InternalMarks';
@@ -54,17 +54,27 @@ const DashboardLayout = () => {
                         promises.push(authAPI.getRecentViews());
                     }
 
-                    const results = await Promise.all(promises);
+                    console.log("[Dashboard] Fetching data for student:", id || 'current');
+                    const results = await Promise.allSettled(promises);
 
-                    setProfile(results[0].data.data);
-                    setAttendance(results[1].data.data);
-                    setInternals(results[2].data.data);
-                    setPlacement(results[3].data.data);
-                    setGranularMarks(results[4].data.data);
+                    // Debug results in browser
+                    console.log("[Dashboard] API Results:",
+                        results.map((r, i) => ({
+                            endpoint: promises[i]?.url || i,
+                            status: r.status,
+                            value: r.value?.data?.data || r.reason?.response?.data
+                        }))
+                    );
+
+                    if (results[0].status === 'fulfilled') setProfile(results[0].value.data.data);
+                    if (results[1].status === 'fulfilled') setAttendance(results[1].value.data.data);
+                    if (results[2].status === 'fulfilled') setInternals(results[2].value.data.data);
+                    if (results[3].status === 'fulfilled') setPlacement(results[3].value.data.data);
+                    if (results[4].status === 'fulfilled') setGranularMarks(results[4].value.data.data);
 
                     if (isStudent && !id) {
-                        if (results[5]) setRecentDownloads(results[5].data);
-                        if (results[6]) setRecentViews(results[6].data);
+                        if (results[5]?.status === 'fulfilled') setRecentDownloads(results[5].value.data);
+                        if (results[6]?.status === 'fulfilled') setRecentViews(results[6].value.data);
                     }
                 } else if ((isTeacher || isAdmin) && !id) {
                     // Teacher or Admin viewing their own dashboard
@@ -74,7 +84,7 @@ const DashboardLayout = () => {
                 setError(null);
             } catch (err) {
                 console.error('Dashboard Fetch Error', err);
-                setError(err.response?.data?.message || 'Failed to load academic profile.');
+                setError('Some information could not be loaded. Please check your connection.');
             } finally {
                 setLoading(false);
             }
@@ -104,7 +114,7 @@ const DashboardLayout = () => {
         switch (activeTab) {
             case 'overview':
             case 'admin-overview':
-                return <Overview profile={profile} recentDownloads={recentDownloads} recentViews={recentViews} isTeacher={isTeacher} isAdmin={isAdmin} setActiveTab={setActiveTab} user={user} />;
+                return <Overview profile={profile} attendance={attendance} internals={internals} placement={placement} granularMarks={granularMarks} recentDownloads={recentDownloads} recentViews={recentViews} isTeacher={isTeacher} isAdmin={isAdmin} setActiveTab={setActiveTab} user={user} />;
             case 'user-management':
             case 'content-management':
                 return <AdminDashboard currentAdminTab={activeTab} />;
@@ -132,7 +142,7 @@ const DashboardLayout = () => {
             case 'settings':
                 return <StudentSettings user={user} onUpdate={(updatedUser) => { updateUser(updatedUser); alert('Profile updated!'); }} />;
             default:
-                return <Overview profile={profile} recentDownloads={recentDownloads} recentViews={recentViews} isTeacher={isTeacher} isAdmin={isAdmin} setActiveTab={setActiveTab} user={user} />;
+                return <Overview profile={profile} attendance={attendance} internals={internals} placement={placement} granularMarks={granularMarks} recentDownloads={recentDownloads} recentViews={recentViews} isTeacher={isTeacher} isAdmin={isAdmin} setActiveTab={setActiveTab} user={user} />;
         }
     };
 
@@ -143,7 +153,7 @@ const DashboardLayout = () => {
 
     return (
         <div className="dashboard-unified-layout">
-            <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} isTeacher={isTeacher} isAdmin={isAdmin} />
+            <Topbar activeTab={activeTab} setActiveTab={setActiveTab} isTeacher={isTeacher} isAdmin={isAdmin} handleLogout={handleLogout} />
 
             <div className="main-content-area">
                 {/* ── Page Header ── */}
@@ -154,7 +164,6 @@ const DashboardLayout = () => {
                     </div>
                     <div className="user-info" style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
                         <span className="dashboard-badge" style={{ margin: 0 }}>🟢 Live Data</span>
-                        <button onClick={handleLogout} className="btn-logout" style={{ padding: '8px 16px', background: '#ef4444', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' }}>Logout</button>
                     </div>
                 </header>
 

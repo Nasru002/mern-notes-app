@@ -17,11 +17,11 @@ const Placement = ({ placement }) => {
     };
 
     return (
-        <div className="card placement-card" style={{ gridColumn: '1 / -1' }}>
-            <div className="card-header">
-                <div className="card-icon purple">🎯</div>
-                <span className="card-title">Placement Eligibility</span>
-            </div>
+        <div className="premium-panel placement-card" style={{ gridColumn: '1 / -1' }}>
+            <h3 className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <span style={{ fontSize: '1.25rem' }}>🎯</span>
+                Placement Eligibility
+            </h3>
             <div className={`eligibility-pill ${placeStatus === 'Eligible' ? 'eligible' : 'not-eligible'}`}>
                 {placeStatus === 'Eligible' ? '✅' : '❌'} {placeStatus || 'Not Determined'}
             </div>
