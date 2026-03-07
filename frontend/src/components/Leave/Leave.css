@@ -1,0 +1,208 @@
+.leave-dashboard,
+.leave-admin {
+    padding: 20px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.leave-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 992px) {
+    .leave-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    margin-bottom: 8px;
+    color: #1a202c;
+}
+
+h3 {
+    margin-bottom: 20px;
+    color: #4a5568;
+    font-size: 1.1rem;
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 10px;
+}
+
+form .form-group {
+    margin-bottom: 16px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.btn-primary {
+    background: #4A90E2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #357ABD;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.message.success {
+    background: #E6FFFA;
+    color: #2C7A7B;
+    border: 1px solid #81E6D9;
+}
+
+.message.error {
+    background: #FFF5F5;
+    color: #C53030;
+    border: 1px solid #FEB2B2;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #edf2f7;
+}
+
+th {
+    background: #f7fafc;
+    color: #718096;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #FEFCBF;
+    color: #975A16;
+}
+
+.status-approved {
+    background: #C6F6D5;
+    color: #22543D;
+}
+
+.status-rejected {
+    background: #FED7D7;
+    color: #822727;
+}
+
+.remarks-cell {
+    font-style: italic;
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+/* Admin Extra Styles */
+.admin-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+}
+
+.btn-approve {
+    background: #48BB78;
+    color: white;
+}
+
+.btn-reject {
+    background: #F56565;
+    color: white;
+}
+
+.review-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.review-modal {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+}

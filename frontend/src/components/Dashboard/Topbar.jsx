@@ -31,6 +31,7 @@ const Topbar = ({ activeTab, setActiveTab, isTeacher, isAdmin, handleLogout }) =
                     <li className={activeTab === 'admin-overview' ? 'active' : ''} onClick={() => handleTabClick('admin-overview')}>Dashboard</li>
                     <li className={activeTab === 'user-management' ? 'active' : ''} onClick={() => handleTabClick('user-management')}>Users</li>
                     <li className={activeTab === 'content-management' ? 'active' : ''} onClick={() => handleTabClick('content-management')}>Content</li>
+                    <li className={activeTab === 'leave-management' ? 'active' : ''} onClick={() => handleTabClick('leave-management')}>Leave Management</li>
                 </>
             );
         }
@@ -42,6 +43,7 @@ const Topbar = ({ activeTab, setActiveTab, isTeacher, isAdmin, handleLogout }) =
                     <li className={activeTab === 'upload' ? 'active' : ''} onClick={() => handleTabClick('upload')}>Upload Notes</li>
                     <li className={activeTab === 'announcements' ? 'active' : ''} onClick={() => handleTabClick('announcements')}>Announcements</li>
                     <li className={activeTab === 'manage-academic' ? 'active' : ''} onClick={() => handleTabClick('manage-academic')}>Academic Records</li>
+                    <li className={activeTab === 'leave-management' ? 'active' : ''} onClick={() => handleTabClick('leave-management')}>Leave Management</li>
                     <li className={activeTab === 'settings' ? 'active' : ''} onClick={() => handleTabClick('settings')}>Settings</li>
                 </>
             );
@@ -55,6 +57,7 @@ const Topbar = ({ activeTab, setActiveTab, isTeacher, isAdmin, handleLogout }) =
                 <li className={activeTab === 'internal' ? 'active' : ''} onClick={() => handleTabClick('internal')}>Internal Marks</li>
                 <li className={activeTab === 'placement' ? 'active' : ''} onClick={() => handleTabClick('placement')}>Placement Eligibility</li>
                 <li className={activeTab === 'report' ? 'active' : ''} onClick={() => handleTabClick('report')}>Academic Report</li>
+                <li className={activeTab === 'leave-dashboard' ? 'active' : ''} onClick={() => handleTabClick('leave-dashboard')}>Apply Leave</li>
                 <li className={activeTab === 'settings' ? 'active' : ''} onClick={() => handleTabClick('settings')}>Settings</li>
             </>
         );

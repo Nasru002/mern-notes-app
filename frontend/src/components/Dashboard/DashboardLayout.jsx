@@ -15,14 +15,22 @@ import UploadNote from './UploadNote';
 import PostAnnouncement from './PostAnnouncement';
 import AcademicMonitoring from './AcademicMonitoring';
 import AdminDashboard from './AdminDashboard';
+import StudentLeaveDashboard from '../Leave/StudentLeaveDashboard';
+import AdminLeaveManagement from '../Leave/AdminLeaveManagement';
 import './DashboardLayout.css';
 import './StudentAcademicDashboard.css';
 
-const DashboardLayout = () => {
+const DashboardLayout = ({ content }) => {
     const { id } = useParams();
     const navigate = useNavigate();
     const { user, isStudent, isTeacher, isAdmin, logout, updateUser } = useAuth();
-    const [activeTab, setActiveTab] = useState(isAdmin ? 'admin-overview' : 'overview');
+
+    // Check if we are on a specific leave route from App.js props or window location
+    const isLeaveRoute = window.location.pathname.includes('leave');
+    const [activeTab, setActiveTab] = useState(
+        isLeaveRoute ? (isStudent ? 'leave-dashboard' : 'leave-management') :
+            (isAdmin ? 'admin-overview' : 'overview')
+    );
 
     const [profile, setProfile] = useState(null);
     const [attendance, setAttendance] = useState(null);
@@ -111,6 +119,8 @@ const DashboardLayout = () => {
             );
         }
 
+        if (content) return content;
+
         switch (activeTab) {
             case 'overview':
             case 'admin-overview':
@@ -141,6 +151,10 @@ const DashboardLayout = () => {
                 return <AcademicReport profile={profile} attendance={attendance} internals={internals} granularMarks={granularMarks} placement={placement} />;
             case 'settings':
                 return <StudentSettings user={user} onUpdate={(updatedUser) => { updateUser(updatedUser); alert('Profile updated!'); }} />;
+            case 'leave-dashboard':
+                return <StudentLeaveDashboard />;
+            case 'leave-management':
+                return <AdminLeaveManagement />;
             default:
                 return <Overview profile={profile} attendance={attendance} internals={internals} placement={placement} granularMarks={granularMarks} recentDownloads={recentDownloads} recentViews={recentViews} isTeacher={isTeacher} isAdmin={isAdmin} setActiveTab={setActiveTab} user={user} />;
         }

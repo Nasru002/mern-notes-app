@@ -4,6 +4,8 @@ import { AuthProvider } from './context/AuthContext';
 import Login from './components/Auth/Login';
 import PrivateRoute from './components/Auth/PrivateRoute';
 import DashboardLayout from './components/Dashboard/DashboardLayout';
+import StudentLeaveDashboard from './components/Leave/StudentLeaveDashboard';
+import AdminLeaveManagement from './components/Leave/AdminLeaveManagement';
 import './App.css';
 
 function App() {
@@ -45,6 +47,24 @@ function App() {
                             element={
                                 <PrivateRoute requiredRole="admin">
                                     <DashboardLayout />
+                                </PrivateRoute>
+                            }
+                        />
+
+                        <Route
+                            path="/leave-dashboard"
+                            element={
+                                <PrivateRoute requiredRole="student">
+                                    <DashboardLayout content={<StudentLeaveDashboard />} />
+                                </PrivateRoute>
+                            }
+                        />
+
+                        <Route
+                            path="/leave-management"
+                            element={
+                                <PrivateRoute requiredRole={['admin', 'teacher']}>
+                                    <DashboardLayout content={<AdminLeaveManagement />} />
                                 </PrivateRoute>
                             }
                         />
