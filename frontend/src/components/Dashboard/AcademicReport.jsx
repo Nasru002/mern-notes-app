@@ -1,8 +1,5 @@
 import React from 'react';
-import {
-    BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-    Cell, LabelList
-} from 'recharts';
+
 import './AcademicReport.css';
 import signatureImage from '../../assets/images/signature.jpg';
 
@@ -19,12 +16,7 @@ const AcademicReport = ({ profile, attendance, internals, granularMarks, placeme
     const attPct = Math.round(attendance?.percentage ?? 0);
     const cgpa = calculateCGPA(overallPct);
 
-    // ── Prepare Chart Data ──
-    const chartData = (granularMarks?.subjects || []).map(s => ({
-        name: s.subjectName?.length > 15 ? s.subjectName.substring(0, 15) + '...' : s.subjectName,
-        marks: Math.round(s.percentage || 0),
-        color: (s.percentage || 0) >= 75 ? '#0d9488' : (s.percentage || 0) >= 50 ? '#f59e0b' : '#ef4444'
-    }));
+
 
     const printDate = new Date().toLocaleDateString('en-GB', {
         day: '2-digit', month: 'long', year: 'numeric'
@@ -88,30 +80,34 @@ const AcademicReport = ({ profile, attendance, internals, granularMarks, placeme
                 </div>
             </section>
 
-            {/* ── Visual Analytics ── */}
             <section className="analysis-section">
                 <h3 className="section-title">📊 Subject Performance Analytics</h3>
-                <div className="chart-container" style={{ height: '350px', width: '100%' }}>
-                    {chartData.length > 0 ? (
-                        <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 50 }}>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                                <XAxis dataKey="name" angle={-45} textAnchor="end" interval={0} height={80} style={{ fontSize: '11px', fontWeight: 600 }} />
-                                <YAxis domain={[0, 100]} style={{ fontSize: '11px' }} />
-                                <Tooltip
-                                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
-                                    cursor={{ fill: '#f1f5f9' }}
-                                />
-                                <Bar dataKey="marks" radius={[4, 4, 0, 0]} barSize={40}>
-                                    {chartData.map((entry, index) => (
-                                        <Cell key={`cell-${index}`} fill={entry.color} />
-                                    ))}
-                                    <LabelList dataKey="marks" position="top" style={{ fontSize: '12px', fontWeight: 700, fill: '#4a5568' }} />
-                                </Bar>
-                            </BarChart>
-                        </ResponsiveContainer>
+                <div className="report-progress-container">
+                    {(granularMarks?.subjects || []).length > 0 ? (
+                        <div className="simple-progress-stack">
+                            {(granularMarks?.subjects || []).map((sub, index) => {
+                                const pct = Math.round(sub.percentage || 0);
+                                const colorClass = pct >= 75 ? 'progress-success' : pct >= 50 ? 'progress-warning' : 'progress-danger';
+                                return (
+                                    <div key={sub._id || `sub-progress-${index}`} className="simple-progress-item">
+                                        <div className="progress-info">
+                                            <span className="subject-name">{sub.subjectName}</span>
+                                            <span className={`percentage-value ${colorClass}`}>{pct}%</span>
+                                        </div>
+                                        <div className="progress-track">
+                                            <div
+                                                className={`progress-fill ${colorClass}`}
+                                                style={{ width: `${pct}%` }}
+                                            ></div>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
                     ) : (
-                        <div style={{ padding: '40px', textAlign: 'center', color: '#718096' }}>No analytics data available for this semester.</div>
+                        <div className="empty-chart-state">
+                            <p>No analytics data available.</p>
+                        </div>
                     )}
                 </div>
             </section>
@@ -134,10 +130,11 @@ const AcademicReport = ({ profile, attendance, internals, granularMarks, placeme
                                 const pct = Math.round(sub.percentage || 0);
                                 const isExcellent = pct >= 80;
                                 const isGood = pct >= 60;
+                                const isPass = pct >= 40;
                                 return (
                                     <tr key={idx}>
                                         <td style={{ fontWeight: 700 }}>{sub.subjectName}</td>
-                                        <td>{pct >= 75 ? '🟢' : '🟡'} {pct}%</td>
+                                        <td>{pct >= 75 ? '🟢' : isPass ? '🟡' : '🔴'} {pct}%</td>
                                         <td>{Math.round(sub.grandTotal || 0)} / 25</td>
                                         <td>
                                             <span className="perf-pill" style={{

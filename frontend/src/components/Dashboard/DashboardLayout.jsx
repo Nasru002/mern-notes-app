@@ -62,17 +62,10 @@ const DashboardLayout = ({ content }) => {
                         promises.push(authAPI.getRecentViews());
                     }
 
-                    console.log("[Dashboard] Fetching data for student:", id || 'current');
+
                     const results = await Promise.allSettled(promises);
 
-                    // Debug results in browser
-                    console.log("[Dashboard] API Results:",
-                        results.map((r, i) => ({
-                            endpoint: promises[i]?.url || i,
-                            status: r.status,
-                            value: r.value?.data?.data || r.reason?.response?.data
-                        }))
-                    );
+
 
                     if (results[0].status === 'fulfilled') setProfile(results[0].value.data.data);
                     if (results[1].status === 'fulfilled') setAttendance(results[1].value.data.data);

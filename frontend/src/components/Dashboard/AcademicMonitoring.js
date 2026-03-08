@@ -99,10 +99,10 @@ const AcademicMonitoring = () => {
             const deptId = isAdmin ? selectedDeptId : (selectedDeptId || departments.find(d => d.name === user.department)?._id);
             if (!deptId) return;
 
-            console.log('Fetching students for:', { deptId, semester: selectedSem });
+
             const res = await academicAPI.getStudents({ department: deptId, semester: selectedSem });
             if (res.data.success) {
-                console.log('Students fetched:', res.data.students.length);
+
                 setStudents(res.data.students);
             }
         } catch (err) {
@@ -538,8 +538,8 @@ const AcademicMonitoring = () => {
                             <tbody>
                                 {riskReport
                                     .filter(r => !rollNumber || r.student_id?.roll_number === rollNumber)
-                                    .map(r => (
-                                        <tr key={r._id} className={`row-${r.eligibility_status.toLowerCase()}`}>
+                                    .map((r, rIdx) => (
+                                        <tr key={r._id || `report-row-${rIdx}`} className={`row-${r.eligibility_status.toLowerCase()}`}>
                                             <td className="font-medium">{r.student_id?.roll_number || 'N/A'}</td>
                                             <td>{r.student_id?.full_name || 'Unknown'}</td>
                                             <td>{r.subject_id?.name}</td>

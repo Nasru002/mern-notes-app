@@ -84,7 +84,7 @@ const Attendance = ({ attendance }) => {
                                 {attSubjects.map((sub, idx) => {
                                     const badge = statusBadge(sub.status);
                                     return (
-                                        <tr key={sub.subjectId || idx}>
+                                        <tr key={sub.subjectId || `att-${idx}`}>
                                             <td className="sub-name">{sub.subjectName}</td>
                                             <td>{sub.total ?? '—'}</td>
                                             <td style={{ color: '#22c55e', fontWeight: 700 }}>{sub.present ?? '—'}</td>

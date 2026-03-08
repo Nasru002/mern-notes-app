@@ -255,7 +255,7 @@ const StudentAcademicDashboard = () => {
                                     {attSubjects.map((sub, idx) => {
                                         const badge = statusBadge(sub.status);
                                         return (
-                                            <tr key={sub.subjectId || idx}>
+                                            <tr key={sub.subjectId || `att-row-${idx}`}>
                                                 <td className="sub-name">{sub.subjectName}</td>
                                                 <td>{sub.total ?? '—'}</td>
                                                 <td style={{ color: '#22c55e', fontWeight: 700 }}>{sub.present ?? '—'}</td>
@@ -315,7 +315,7 @@ const StudentAcademicDashboard = () => {
                                         const pct = Math.round(sub.percentage || 0);
                                         const isLow = total < 10;
                                         return (
-                                            <tr key={sub.subjectId || idx}>
+                                            <tr key={sub.subjectId || `mark-row-${idx}`}>
                                                 <td className="sub-name">{sub.subjectName}</td>
                                                 <td>{Math.round(sub.cia1 || 0)}</td>
                                                 <td>{Math.round(sub.cia2 || 0)}</td>

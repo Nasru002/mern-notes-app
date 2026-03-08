@@ -9,8 +9,7 @@ import { notesAPI } from '../../services/api';
 import './StudentAcademicDashboard.css';
 
 const Overview = ({ profile, attendance, internals, placement, granularMarks, recentDownloads, recentViews, isTeacher, isAdmin, setActiveTab, user }) => {
-    // Debug props in browser console
-    console.log("[Overview] Props received:", { profile, attendance, internals, placement, granularMarks });
+
 
     const [notesCount, setNotesCount] = useState(0);
     const [latestNotes, setLatestNotes] = useState([]);
@@ -27,7 +26,7 @@ const Overview = ({ profile, attendance, internals, placement, granularMarks, re
                     const sorted = allNotes.sort((a, b) => new Date(b.created_at || b.createdAt) - new Date(a.created_at || a.createdAt));
                     setLatestNotes(sorted.slice(0, 5));
                 } catch (err) {
-                    console.error("Error fetching notes data:", err);
+
                 }
             };
             fetchNotesData();

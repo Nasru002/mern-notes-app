@@ -312,7 +312,7 @@ const AdminDashboard = ({ currentAdminTab }) => {
                                                 {user.full_name && <div className="sub-text">{user.full_name}</div>}
                                             </td>
                                             <td>
-                                                <span className={`role - badge ${user.role} `}>
+                                                <span className={`role-badge ${user.role}`}>
                                                     {user.role}
                                                 </span>
                                             </td>
@@ -336,7 +336,7 @@ const AdminDashboard = ({ currentAdminTab }) => {
                                                             ✏️
                                                         </button>
                                                         <button
-                                                            className={`btn - action ${user.is_blocked ? 'btn-unblock' : 'btn-block'} `}
+                                                            className={`btn-action ${user.is_blocked ? 'btn-unblock' : 'btn-block'}`}
                                                             onClick={() => handleToggleBlock(user._id, user.is_blocked)}
                                                             title={user.is_blocked ? "Unblock User" : "Block User"}
                                                         >
